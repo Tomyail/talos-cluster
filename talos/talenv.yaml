@@ -1,5 +1,5 @@
 # renovate: datasource=github-releases depName=siderolabs/talos
-talosVersion: v1.14.6
+talosVersion: v1.14.7
 # Keep rendering the v1.13 machine config until the existing patches are migrated.
 talosConfigVersion: v1.13.12
 # Hold Kubernetes at 1.36 until the Talos 1.14 upgrade is verified.
