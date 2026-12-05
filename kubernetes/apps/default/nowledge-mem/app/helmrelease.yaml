@@ -26,7 +26,7 @@ spec:
           app:
             image:
               repository: docker.io/nowledgelabs/mem
-              tag: 0.10.127@sha256:81bfccee66bc7b6ec7d33db4283e610516e436db97ddb0dbeca767ebd6259026
+              tag: 0.10.129@sha256:6e894f3686ee1bc4f6f06f1d7b8088487474a141c31f00719ca16aa6a1f1a734
             env:
               TZ: ${TIMEZONE}
               # Large conversation exports; must stay well below the memory limit.
