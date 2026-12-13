@@ -29,7 +29,7 @@ spec:
           app:
             image:
               repository: ghcr.io/diygod/rsshub
-              tag: latest@sha256:ba13ad4dd4e3c931dd7c1fce65994d06d8b189b3f8f7e177f99004d6a4abc8b0
+              tag: latest@sha256:248497daf6c036a4955aa04b91051d2bbbfb30b6ff0c0b61273a7f5d8ae39f16
             env:
               NODE_ENV: production
               CACHE_TYPE: redis
