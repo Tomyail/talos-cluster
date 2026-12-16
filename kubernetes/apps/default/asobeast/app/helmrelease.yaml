@@ -54,6 +54,7 @@ spec:
               AI_MODEL: group/scout
               AUTH_COOKIE_SECURE: "true"
               WEB_PUBLIC_URL: https://aso.${SECRET_DOMAIN}
+              WEBHOOK_ALLOW_PRIVATE_TARGETS: "true"
               TRUST_PROXY: 1
               LOG_LEVEL: log
             envFrom: *envFrom
