@@ -209,3 +209,19 @@ spec:
     - backendRefs:
         - name: omnifocus-mcp
           port: 3939
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: multica-internal-route
+spec:
+  parentRefs:
+    - name: internal
+      namespace: kube-system
+      sectionName: https
+  hostnames:
+    - "multica.${SECRET_DOMAIN}"
+  rules:
+    - backendRefs:
+        - name: multica
+          port: 3000

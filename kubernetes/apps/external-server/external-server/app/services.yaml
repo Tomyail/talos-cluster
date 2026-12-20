@@ -91,3 +91,14 @@ spec:
   ports:
     - port: 3939
       targetPort: 3939
+---
+# Multica (team workspace for coding agents) runs in Docker on the gateway
+# host, not in the cluster. Internal-only via the internal gateway.
+apiVersion: v1
+kind: Service
+metadata:
+  name: multica
+spec:
+  ports:
+    - port: 3000
+      targetPort: 3000
