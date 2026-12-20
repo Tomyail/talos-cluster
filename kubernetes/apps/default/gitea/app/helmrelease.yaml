@@ -46,6 +46,8 @@ spec:
               GITEA__repository__DEFAULT_PRIVATE: "private"
               GITEA__repository__DEFAULT_PUSH_CREATE_PRIVATE: "true"
               GITEA__MIGRATIONS__ALLOWED_HOST_LIST: "private,loopback"
+              # Gitea v28 egress policy: webhooks to non-public IPs need an explicit IP allow entry
+              GITEA__security__ALLOWED_HOST_LIST: "192.168.50.12/32"
               GITEA__SERVER__LFS_MAX_FILE_SIZE: "209715200"
               GITEA__ACTIONS__ARTIFACT_RETENTION_DAYS: "90"
               TZ: ${TIMEZONE}
