@@ -84,7 +84,7 @@ spec:
           backend:
             image:
               repository: penpotapp/backend
-              tag: "2.19"
+              tag: "2.20"
             env:
               PENPOT_FLAGS: disable-email-verification enable-smtp enable-prepl-server disable-secure-session-cookies enable-mcp
               PENPOT_PUBLIC_URI: https://penpot.${SECRET_DOMAIN}
