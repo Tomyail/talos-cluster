@@ -193,7 +193,7 @@ spec:
           admin-console:
             image:
               repository: penpotapp/admin-console
-              tag: "2.19"
+              tag: "2.20"
             env:
               PENPOT_PUBLIC_URI: https://penpot.${SECRET_DOMAIN}
               PENPOT_INTERNAL_URI: http://localhost:8080
