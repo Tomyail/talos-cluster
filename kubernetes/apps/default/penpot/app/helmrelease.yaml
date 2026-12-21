@@ -20,6 +20,8 @@ spec:
   values:
     controllers:
       penpot:
+        # 暂未使用，先缩容为 0 以释放资源（保留 PVC 数据）
+        replicas: 0
         annotations:
           reloader.stakater.com/auto: "true"
         pod:
