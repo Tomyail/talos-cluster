@@ -57,6 +57,8 @@ spec:
               WEBHOOK_ALLOW_PRIVATE_TARGETS: "true"
               TRUST_PROXY: 1
               LOG_LEVEL: log
+              # 每日主流水线：UTC 01:00 = 北京时间 09:00
+              CRON_DAILY: "0 1 * * *"
             envFrom: *envFrom
             probes:
               startup:
