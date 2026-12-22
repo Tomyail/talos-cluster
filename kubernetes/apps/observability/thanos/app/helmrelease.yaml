@@ -93,7 +93,7 @@ spec:
       persistence:
         enabled: true
         storageClass: topolvm-thin-provisioner
-        size: 20Gi
+        size: 50Gi
       resources:
         limits:
           memory: 1Gi
