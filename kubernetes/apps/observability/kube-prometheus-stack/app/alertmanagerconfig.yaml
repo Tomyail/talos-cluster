@@ -54,7 +54,8 @@ spec:
     - name: 'null'
     - name: ops
       webhookConfigs:
-        - url: http://openclaw.external-server.svc.cluster.local:18789/hooks/alertmanager
+        # 直连 Service 会被 Gateway 判为 proxy_attribution_required，走内部网关才能正确归因。
+        - url: https://openclaw.tomyail.com/hooks/alertmanager
           sendResolved: false
           maxAlerts: 20
           timeout: 30s

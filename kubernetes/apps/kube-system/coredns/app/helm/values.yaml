@@ -27,6 +27,8 @@ servers:
           192.168.50.12 gitea.${SECRET_DOMAIN}
           192.168.50.12 cold-minio-api.tomyail.com
           192.168.50.12 multica.tomyail.com
+          # Alertmanager 的 ops webhook 走内部网关，Gateway 需要正确的 SNI 与 Host
+          192.168.50.12 openclaw.${SECRET_DOMAIN}
           fallthrough
       - name: kubernetes
         parameters: cluster.local in-addr.arpa ip6.arpa
