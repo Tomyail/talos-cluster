@@ -12,6 +12,14 @@ spec:
     receiver: pushover
     repeatInterval: 12h
     routes:
+      # 每条告警（InfoInhibitor 除外）额外投一份到 OpenClaw 的 ops agent。
+      # continue: true 让同级后续路由继续匹配，Pushover 的投递行为保持不变。
+      - receiver: ops
+        continue: true
+        matchers:
+          - name: alertname
+            value: InfoInhibitor
+            matchType: "!="
       - receiver: "null"
         matchers:
           - name: alertname
@@ -30,6 +38,8 @@ spec:
           - name: severity
             value: critical
             matchType: =
+      # 兜底：上面任一子路由命中后，warning/info 仍照原样投到 Pushover。
+      - receiver: pushover
   inhibitRules:
     - equal: ["alertname", "namespace"]
       sourceMatch:
@@ -42,6 +52,18 @@ spec:
           matchType: =
   receivers:
     - name: 'null'
+    - name: ops
+      webhookConfigs:
+        - url: http://openclaw.external-server.svc.cluster.local:18789/hooks/alertmanager
+          sendResolved: false
+          maxAlerts: 20
+          timeout: 30s
+          httpConfig:
+            authorization:
+              type: Bearer
+              credentials:
+                name: alertmanager-hook-secret
+                key: OPENCLAW_HOOK_TOKEN
     - name: pushover
       pushoverConfigs:
         - html: true

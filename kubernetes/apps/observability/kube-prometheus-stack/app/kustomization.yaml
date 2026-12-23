@@ -5,6 +5,7 @@ kind: Kustomization
 resources:
   - ./alertmanagerconfig.yaml
   - ./externalsecret.yaml
+  - ./hook-secret.sops.yaml
   - ./helmrelease.yaml
   - ./scrapconfig.yaml
   # - ./httproute-main.yaml
