@@ -5,9 +5,8 @@ kind: HelmRelease
 metadata:
   name: nextcloud
 spec:
-  # PHP2Shell (CVE-2026-109618/109619) 临时下线：镜像内 PHP 8.5.11（需 8.5.12）
-  # 恢复条件：nextcloud 镜像重建带上 PHP >= 8.5.12，然后删掉 suspend 并 reconcile
-  suspend: true
+  # PHP2Shell (CVE-2026-109618/109619)：2026-10-21 suspend 下线（当时镜像 PHP 8.5.11 < 8.5.12）
+  # 2026-12-23 恢复：35.0.4-fpm-alpine 内 PHP 8.5.14 已满足 >= 8.5.12
   timeout: 15m
   interval: 1h
   chart:
