@@ -108,15 +108,18 @@ spec:
         - --chunk-pool-size=512MB
         - --store.grpc.series-max-concurrency=10
       extraEnvVars:
+        # GOMEMLIMIT 比容器限制低约 600MiB，留给堆外内存与索引/块缓存。
         - name: GOMEMLIMIT
-          value: 1600MiB
+          value: 2400MiB
       persistence:
         enabled: true
         storageClass: topolvm-thin-provisioner
         size: 10Gi
       resources:
         limits:
-          memory: 2Gi
+          # 原 2Gi：实测峰值 1915MiB，GOMEMLIMIT 1600MiB + 250MB 索引缓存
+          # + 512MB chunk pool 结构性超出限制，故上调到 3Gi。
+          memory: 3Gi
         requests:
           cpu: 10m
           memory: 256Mi
