@@ -42,7 +42,7 @@ spec:
           api:
             image:
               repository: ghcr.io/asobeast/asobeast-api
-              tag: 2.2.1@sha256:2975fc478ffd689e2774db91378a0a442f9574b71f53cb4d4c6357d7ff51e8c2
+              tag: 2.3.0@sha256:749111b22e14a657037341fba6699365005d5cfcdb4d1ec4e935e3335d753436
             env:
               TZ: ${TIMEZONE}
               PORT: &apiPort 4000
