@@ -101,7 +101,7 @@ spec:
           app:
             image:
               repository: ghcr.io/asobeast/asobeast-web
-              tag: 2.2.1@sha256:199f946018acd35366595b4104d934c89fa33b8d3c374e22e9cd6e75d64135d3
+              tag: 2.3.0@sha256:5ae94c9911c45cdf5adf7768d313a51843fb6420f54185610f97ec0c7a3c15b8
             env:
               TZ: ${TIMEZONE}
               PORT: &port 3000
