@@ -152,7 +152,7 @@ spec:
           exporter:
             image:
               repository: penpotapp/exporter
-              tag: "2.19"
+              tag: "2.20"
             env:
               PENPOT_PUBLIC_URI: https://penpot.${SECRET_DOMAIN}
               PENPOT_REDIS_URI: redis://dragonfly.database.svc.cluster.local:6379/0
