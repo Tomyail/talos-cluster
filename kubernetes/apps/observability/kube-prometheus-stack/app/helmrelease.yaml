@@ -126,7 +126,7 @@ spec:
           - remote-write-receiver
           - web.enable-remote-write-receiver
         retention: 6d
-        retentionSize: 10GB
+        retentionSize: 15GB  # PVC 20Gi，留出 WAL/head 余量；原 10GB/10Gi 几乎贴着盘上限
         resources:
           requests:
             cpu: 200m
@@ -139,7 +139,7 @@ spec:
               storageClassName: topolvm-thin-provisioner
               resources:
                 requests:
-                  storage: 10Gi
+                  storage: 20Gi
         # externalLabels:
         #   cluster: homelab
     nodeExporter:
